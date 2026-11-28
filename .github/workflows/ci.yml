@@ -26,9 +26,18 @@ jobs:
       - run: uv run --locked mypy
       - run: uv run --locked pytest
 
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv build
+      - run: uvx twine check --strict dist/*
+      - run: uvx --from dist/*.whl agentnitro demo
+
   docker:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: docker compose run --rm --build test
-      - run: docker compose run --rm --build agentnitro --version
+      - run: docker compose run --rm --build agentnitro demo
