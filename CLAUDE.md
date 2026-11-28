@@ -4,7 +4,8 @@ Open-source (MIT) Python package that reads OpenTelemetry traces from any AI
 agent and reports the critical path, the bottleneck, what fixing it saves, and
 what becomes the bottleneck next.
 
-Status: scaffold only. The analysis engine has not been started.
+Status: v0.1 first draft (engine, CLI, OTLP and LangSmith input). Not released.
+Open work is in `TODO.md`.
 
 ## Commands
 
@@ -12,6 +13,7 @@ Status: scaffold only. The analysis engine has not been started.
 - Test: `uv run pytest`
 - Lint: `uv run ruff check . && uv run ruff format --check .`
 - Types: `uv run mypy`
+- Try it: `uv run agentnitro demo`
 - Docker: `docker compose run --rm --build test`
 
 On the maintainer's Mac, `uv` and `gh` live in `.tools/bin` (git-ignored).
@@ -21,6 +23,7 @@ On the maintainer's Mac, `uv` and `gh` live in `.tools/bin` (git-ignored).
 - `src/agentnitro/core/`: span model, DAG, critical path, what-if
 - `src/agentnitro/adapters/`: trace formats to the core span model
 - `src/agentnitro/report/`: terminal, JSON and Markdown output
+- `src/agentnitro/demo.py`: synthetic trace for `agentnitro demo`
 - `src/agentnitro/cli.py`: thin CLI over the above
 
 ## Code rules

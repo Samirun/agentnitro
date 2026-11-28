@@ -22,3 +22,19 @@ needs a volume mount to see the user's trace files.
 
 ## 7. uv with a committed lockfile
 Rejected: requirements files. One lockfile serves local, CI and Docker.
+
+## 8. Dependencies come from timing
+A span waits for every earlier sibling that ended before it started (1 ms tolerance).
+Rejected: trusting only span links, which AI tracing libraries rarely record.
+
+## 9. What-if scales a step's own time, by replaying the run
+Rejected: subtracting time from the path, which ignores the next slowest branch.
+
+## 10. Percentiles are nearest-rank, and the path shown is one real run
+Rejected: adding per-step P95s, which gives a path that never happened.
+
+## 11. Spans that outlive their parent are background work
+Rejected: clipping them to the parent, which blames fire-and-forget tasks.
+
+## 12. Own code for OTLP JSON
+Rejected: the OpenTelemetry SDK and protobuf, to keep runtime dependencies at zero.
