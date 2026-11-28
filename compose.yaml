@@ -1,0 +1,16 @@
+services:
+  agentnitro:
+    build:
+      context: .
+      target: runtime
+    image: agentnitro:dev
+    network_mode: none
+    read_only: true
+    volumes:
+      - ${TRACES_DIR:-./tests}:/data:ro
+
+  test:
+    build:
+      context: .
+      target: test
+    image: agentnitro:test

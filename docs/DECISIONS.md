@@ -1,0 +1,24 @@
+# Decisions
+
+## 1. Name: agentnitro
+Rejected: kairoscope (taken on PyPI and GitHub), agent-throttle (reads as a rate limiter).
+
+## 2. License: MIT
+Rejected: Apache-2.0. Its patent grant is useful, but MIT is simpler. Provisional
+until the first release.
+
+## 3. Python 3.10 to 3.13
+Rejected: 3.11+, which would shut out users on 3.10.
+
+## 4. Standard-library core
+Rejected: pandas or networkx. Startup time and zero-setup runs matter more.
+
+## 5. Action lives in this repo: `Samirun/agentnitro@v1`
+Rejected: `agentnitro/action`, which needs a GitHub organization.
+
+## 6. Docker is an extra way to run, not a requirement
+Rejected: Docker only. `uvx agentnitro` is the fastest first run, and a container
+needs a volume mount to see the user's trace files.
+
+## 7. uv with a committed lockfile
+Rejected: requirements files. One lockfile serves local, CI and Docker.

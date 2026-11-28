@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(gh:*)",
+      "Bash(.tools/bin/gh:*)",
+      "Bash(uv publish:*)",
+      "Bash(docker push:*)"
+    ],
+    "deny": [
+      "Bash(gh repo delete:*)",
+      "Bash(.tools/bin/gh repo delete:*)",
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local tooling, secrets, editor state
+.tools/
+.env
+.env.*
+.claude/settings.local.json
+CLAUDE.local.md
+.DS_Store
+.idea/
+.vscode/
+
+# Traces can contain prompts and customer data: only fixtures are committed
+*.trace.json
+/traces/
