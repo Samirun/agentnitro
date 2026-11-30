@@ -3,8 +3,9 @@
 AgentNitro finds what's actually making your AI agent slow (single, RAG or
 multi-agent) and tells you what fixing it will save.
 
-> **Pre-alpha.** Not on PyPI yet. OTLP input has been tried on OpenTelemetry SDK
-> traces; LangSmith input has not been tried on a real export.
+> **Pre-alpha.** Not on PyPI yet. Tested on LangGraph traces recorded as OTLP and as
+> LangSmith runs, using a sample app with a fake model. Not yet tested on a file exported
+> from hosted LangSmith.
 
 ## Why
 

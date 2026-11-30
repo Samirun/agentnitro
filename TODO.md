@@ -9,10 +9,9 @@
 
 ## Before v0.1.0
 
-- [ ] Check LangSmith input against public sample data (built from the documented run schema)
-- [ ] Build a small LangGraph sample app with a fake model and analyze its traces:
-      agent names, node nesting, streaming spans
-- [ ] Integration test using the OpenTelemetry SDK
+- [ ] Check a file exported from hosted LangSmith (needs an account; optional)
+- [x] LangGraph sample app with a fake model (`examples/langgraph_app.py`)
+- [x] LangSmith runs recorded by LangChain's tracer
 - [ ] Release workflow (trusted publishing on tag)
 - [ ] README GIF of `agentnitro demo`
 

@@ -1,5 +1,6 @@
 """Decide what a span is from the common AI tracing conventions."""
 
+import json
 import re
 from collections.abc import Mapping
 from typing import Any
@@ -70,4 +71,15 @@ def agent_of(attributes: Mapping[str, Any]) -> str | None:
         value = attributes.get(key)
         if isinstance(value, str) and value:
             return value
-    return None
+    return _langgraph_node(attributes.get("metadata"))
+
+
+def _langgraph_node(metadata: object) -> str | None:
+    """OpenInference records LangChain metadata as one JSON string."""
+    if isinstance(metadata, str):
+        try:
+            metadata = json.loads(metadata)
+        except (ValueError, RecursionError):
+            return None
+    node = metadata.get("langgraph_node") if isinstance(metadata, dict) else None
+    return node if isinstance(node, str) and node else None

@@ -152,3 +152,29 @@ def test_classify(name: str, attributes: dict[str, Any], kind: Kind) -> None:
 def test_agent_name() -> None:
     assert agent_of({"langsmith.metadata.langgraph_node": "plan"}) == "plan"
     assert agent_of({"agent.name": ""}) is None
+    assert agent_of({"metadata": '{"langgraph_node": "plan"}'}) == "plan"
+    for metadata in ("{", "[]", '{"langgraph_node": 3}', None):
+        assert agent_of({"metadata": metadata}) is None
+
+
+@pytest.mark.parametrize(
+    "outputs",
+    [
+        {"usage_metadata": {"input_tokens": 7, "output_tokens": 3}},
+        {"generations": [{"message": {"usage_metadata": {"input_tokens": 7}}}]},
+        {"generations": [[{"message": {"kwargs": {"usage_metadata": {"input_tokens": 7}}}}]]},
+    ],
+)
+def test_langsmith_token_locations(outputs: dict[str, Any]) -> None:
+    ((span,), _) = parse(json.dumps([langsmith(outputs=outputs, prompt_tokens=0)]))
+
+    assert span.attributes["gen_ai.usage.input_tokens"] == 7
+
+
+@pytest.mark.parametrize("outputs", [None, [], {"generations": [[]]}, {"generations": [{}]}])
+def test_langsmith_without_tokens(outputs: Any) -> None:
+    run = langsmith(outputs=outputs, first_token_time="2026-01-01T00:00:01Z")
+    ((span,), _) = parse(json.dumps([run]))
+
+    assert "gen_ai.usage.input_tokens" not in span.attributes
+    assert span.attributes["gen_ai.response.time_to_first_chunk"] == 0.5

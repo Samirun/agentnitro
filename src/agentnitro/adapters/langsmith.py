@@ -33,18 +33,25 @@ def _span(run: Mapping[str, Any]) -> Span | None:
         return None
     try:
         metadata = (run.get("extra") or {}).get("metadata") or {}
+        start_ns = _nanoseconds(run["start_time"])
+        usage = _usage(run.get("outputs"))
+        first_ns = _first_token_ns(run)
         attributes = {
             "input.value": run.get("inputs"),
             "output.value": run.get("outputs"),
-            "gen_ai.usage.input_tokens": run.get("prompt_tokens"),
-            "gen_ai.usage.output_tokens": run.get("completion_tokens"),
+            "gen_ai.usage.input_tokens": run.get("prompt_tokens") or usage.get("input_tokens"),
+            "gen_ai.usage.output_tokens": run.get("completion_tokens")
+            or usage.get("output_tokens"),
+            "gen_ai.response.time_to_first_chunk": None
+            if first_ns is None
+            else (first_ns - start_ns) / 1e9,
         }
         return Span(
             span_id=str(run["id"]),
             trace_id=str(run.get("trace_id") or run["id"]),
             parent_id=run.get("parent_run_id") or None,
             name=str(run.get("name", "(unnamed)")),
-            start_ns=_nanoseconds(run["start_time"]),
+            start_ns=start_ns,
             end_ns=_nanoseconds(run["end_time"]),
             kind=kind_of(run["run_type"]) or Kind.OTHER,
             agent=metadata.get("langgraph_node"),
@@ -53,6 +60,31 @@ def _span(run: Mapping[str, Any]) -> Span | None:
         )
     except (AttributeError, KeyError, TypeError, ValueError) as error:
         raise TraceError(f"malformed LangSmith run: {error!r}") from error
+
+
+def _usage(outputs: Any) -> Mapping[str, Any]:
+    """Token counts as LangChain nests them in a model run's outputs."""
+    if not isinstance(outputs, dict):
+        return {}
+    item = outputs.get("generations")
+    while isinstance(item, list) and item:
+        item = item[0]
+    message = item.get("message") if isinstance(item, dict) else None
+    fields = message.get("kwargs", message) if isinstance(message, dict) else None
+    for holder in (outputs, fields):
+        usage = holder.get("usage_metadata") if isinstance(holder, dict) else None
+        if isinstance(usage, dict):
+            return usage
+    return {}
+
+
+def _first_token_ns(run: Mapping[str, Any]) -> int | None:
+    if run.get("first_token_time"):
+        return _nanoseconds(run["first_token_time"])
+    for event in run.get("events") or []:
+        if event.get("name") == "new_token":
+            return _nanoseconds(event["time"])
+    return None
 
 
 def _nanoseconds(text: str) -> int:
