@@ -12,6 +12,7 @@ RUN uv sync --locked --no-dev --no-editable
 
 FROM builder AS test
 COPY tests ./tests
+COPY examples ./examples
 RUN uv sync --locked
 CMD ["sh", "-c", "uv run --locked ruff check . && uv run --locked ruff format --check . && uv run --locked mypy && uv run --locked pytest"]
 
