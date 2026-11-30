@@ -47,6 +47,8 @@ parallel candidate is one more replay. Files are read into memory.
 - Two independent chains side by side can look dependent; savings are then too low.
 - Parallel candidates cover sibling tool, retrieval and embedding calls, not graph nodes.
   "No shared data seen" only compares recorded values; it does not prove independence.
+- Replay does not model shared resources, such as parallel calls competing for one GPU or
+  a rate limit.
 - Async streams that close after their parent count as background work.
 
 ## Scope

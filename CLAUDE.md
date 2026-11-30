@@ -24,7 +24,8 @@ On the maintainer's Mac, `uv` and `gh` live in `.tools/bin` (git-ignored).
 - `src/agentnitro/adapters/`: trace formats to the core span model
 - `src/agentnitro/report/`: terminal, JSON and Markdown output
 - `src/agentnitro/demo.py`: synthetic trace for `agentnitro demo`
-- `examples/langgraph_app.py`: regenerates `tests/fixtures/` (then rerun the tests)
+- `examples/`: sample apps that regenerate `tests/fixtures/` (then rerun the tests).
+  `ollama_agents.py` needs a local Ollama; never use paid models or accounts
 - `src/agentnitro/cli.py`: thin CLI over the above
 
 ## Code rules

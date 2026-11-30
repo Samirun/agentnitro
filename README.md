@@ -3,9 +3,8 @@
 AgentNitro finds what's actually making your AI agent slow (single, RAG or
 multi-agent) and tells you what fixing it will save.
 
-> **Pre-alpha.** Not on PyPI yet. Tested on LangGraph traces recorded as OTLP and as
-> LangSmith runs, using a sample app with a fake model. Not yet tested on a file exported
-> from hosted LangSmith.
+> **Pre-alpha.** Not on PyPI yet. Tested on LangGraph apps only; see [what has been
+> tested](#how-far-to-trust-it).
 
 ## Why
 
@@ -62,6 +61,23 @@ LangSmith conventions. To set one yourself, add the attribute `agentnitro.span.k
 
 Traces record nesting, not waiting, so dependencies are inferred from timing and
 savings are estimates. See [known limits](docs/ARCHITECTURE.md#known-limits).
+
+To check them, we ran three LangGraph agents on a local model (`qwen2.5:1.5b`), made one
+step about 2x faster for real, and compared the mean time of 8 runs:
+
+| Agent | Step made faster | Before | Predicted | Measured |
+|---|---|---|---|---|
+| ReAct loop | `get_shipping` | 3.80s | 3.02s | 3.01s |
+| ReAct loop | `get_orders` (parallel, off the path) | 3.80s | 3.80s | 3.78s |
+| Supervisor, 2 workers | `get_shipping` | 4.36s | 3.35s | 3.39s |
+| Supervisor, 2 workers | `get_invoices` (off the path) | 4.36s | 4.36s | 4.35s |
+| RAG | `rerank` | 4.82s | 3.88s | 3.88s |
+| RAG | `generate` (shorter answer) | 4.82s | 3.59s | 3.60s |
+
+The model calls and decisions are real; tool and rerank times are random waits, repeated
+in the rerun. Not tested: other frameworks, hosted models, production traces, or files
+exported from hosted LangSmith. Reproduce it with
+[`examples/ollama_agents.py`](examples/ollama_agents.py), free and offline.
 
 ## More
 

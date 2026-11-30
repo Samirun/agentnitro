@@ -20,7 +20,7 @@ Rejected: Docker only. `uvx agentnitro` is the fastest first run, and a containe
 needs a volume mount to see the user's trace files.
 
 ## 7. uv with a committed lockfile
-Rejected: requirements files. One lockfile serves local, CI and Docker.
+Rejected: requirements files. One lockfile serves local and Docker.
 
 ## 8. Dependencies come from timing
 A span waits for every earlier sibling that ended before it started (1 ms tolerance).
@@ -37,3 +37,10 @@ Rejected: clipping them to the parent, which blames fire-and-forget tasks.
 
 ## 12. Own code for OTLP JSON
 Rejected: the OpenTelemetry SDK and protobuf, to keep runtime dependencies at zero.
+
+## 13. No hosted CI for now
+Checks run locally and in Docker (see CONTRIBUTING). Rejected: GitHub Actions, which the
+account cannot run at the moment.
+
+## 14. Examples use a local model
+Rejected: hosted models. Examples must run free, without accounts or API keys.
