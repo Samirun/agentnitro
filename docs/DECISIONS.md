@@ -4,8 +4,7 @@
 Rejected: kairoscope (taken on PyPI and GitHub), agent-throttle (reads as a rate limiter).
 
 ## 2. License: MIT
-Rejected: Apache-2.0. Its patent grant is useful, but MIT is simpler. Provisional
-until the first release.
+Rejected: Apache-2.0. Its patent grant is useful, but MIT is simpler.
 
 ## 3. Python 3.10 to 3.13
 Rejected: 3.11+, which would shut out users on 3.10.

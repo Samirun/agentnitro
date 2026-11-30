@@ -35,6 +35,8 @@ On the maintainer's Mac, `uv` and `gh` live in `.tools/bin` (git-ignored).
   uninstrumented time as "untraced".
 - Smallest thing that works. Non-goals are in `docs/ARCHITECTURE.md`.
 - Record design choices in `docs/DECISIONS.md` with the rejected alternative.
+- Test with synthetic traces or sample apps built here. Do not ask the maintainer for
+  real traces.
 - Synthetic fixtures only. Never commit real traces: they can hold prompts and
   customer data.
 

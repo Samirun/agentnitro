@@ -8,9 +8,8 @@ multi-agent) and tells you what fixing it will save.
 
 ## Why
 
-We shipped on LangChain and LangGraph, things got slow, and finding out why took far
-too long. RAG? The model? A tool? Speeding up a step that nothing waits for saves
-nothing. AgentNitro reads the traces you already record and finds the chain of steps
+When an agent is slow, it is hard to tell which part to fix. RAG? The model? A tool?
+Speeding up a step that nothing waits for saves nothing. AgentNitro reads the traces you already record and finds the chain of steps
 that sets the total time.
 
 ## Try it
